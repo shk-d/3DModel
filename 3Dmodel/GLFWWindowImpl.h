@@ -2,9 +2,9 @@
 
 #include <string>
 #include <functional>
-#include <glad/glad.h>       // обязательно первым
+#include <glad/glad.h>       
 #include <GLFW/glfw3.h>
-#include "Event.h"           // базовый класс событий
+#include "Event.h"           
 
 namespace Event {
     class Event;

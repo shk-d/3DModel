@@ -5,7 +5,7 @@
 Camera3D::Camera3D(float fovY, float aspectRatio, float nearPlane, float farPlane)
     : m_fovY(fovY), m_aspectRatio(aspectRatio), m_nearPlane(nearPlane), m_farPlane(farPlane)
 {
-    setRotation({ 0.0f, -90.0f, 0.0f }); // yaw = -90, pitch = 0
+    setRotation({ 0.0f, -90.0f, 0.0f }); 
     m_projectionMatrix = glm::perspective(glm::radians(m_fovY), m_aspectRatio, m_nearPlane, m_farPlane);
 }
 
@@ -58,8 +58,8 @@ void Camera3D::moveUp(float step) {
 
 void Camera3D::rotate(float yawOffset, float pitchOffset) {
     glm::vec3 rot = rotation();
-    rot.x += pitchOffset; // pitch
-    rot.y += yawOffset;   // yaw
+    rot.x += pitchOffset; 
+    rot.y += yawOffset;   
 
     if (rot.x > 89.0f) rot.x = 89.0f;
     if (rot.x < -89.0f) rot.x = -89.0f;

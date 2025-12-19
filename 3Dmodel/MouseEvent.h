@@ -11,7 +11,7 @@ namespace Event {
         MouseMovedEvent(float x, float y) : m_mouseX(x), m_mouseY(y) {}
         float X() const { return m_mouseX; }
         float Y() const { return m_mouseY; }
-        glm::vec2 position() const { return { m_mouseX, m_mouseY }; } // удобный метод
+        glm::vec2 position() const { return { m_mouseX, m_mouseY }; } 
         EventType eventType() const override { return EventType::MouseMoved; }
         const char* name() const override { return "MouseMovedEvent"; }
         std::string toString() const override {

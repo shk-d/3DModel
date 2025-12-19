@@ -9,23 +9,18 @@ public:
     Camera3D(float fovY, float aspectRatio, float nearPlane, float farPlane);
     ~Camera3D() = default;
 
-    // обновить матрицу проекции при изменении размеров окна
     void updateProjection(int width, int height);
 
-    // получить матрицу проекции
     const glm::mat4& projectionMatrix() const;
 
-    // получить матрицу вида (камера смотрит на сцену)
     glm::mat4 viewMatrix() const;
 
-    // движение камеры
     void moveForward(float step);
     void moveRight(float step);
     void moveUp(float step);
 
     void rotate(float yawOffset, float pitchOffset);
 
-    // направления камеры
     glm::vec3 front() const;
     glm::vec3 right() const;
     glm::vec3 up() const;

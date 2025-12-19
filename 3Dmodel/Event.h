@@ -16,7 +16,7 @@ namespace Event {
         virtual ~Event() = default;
         virtual EventType eventType() const = 0;
         virtual std::string toString() const = 0;
-        virtual const char* name() const = 0;   // имя события
+        virtual const char* name() const = 0;   
     };
 
 }

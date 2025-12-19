@@ -9,7 +9,7 @@ namespace Event {
         WindowResizeEvent(int width, int height) : m_width(width), m_height(height) {}
         int getWidth() const { return m_width; }
         int getHeight() const { return m_height; }
-        glm::ivec2 size() const { return { m_width, m_height }; } // удобный метод
+        glm::ivec2 size() const { return { m_width, m_height }; }
         EventType eventType() const override { return EventType::WindowResize; }
         const char* name() const override { return "WindowResizeEvent"; }
         std::string toString() const override {

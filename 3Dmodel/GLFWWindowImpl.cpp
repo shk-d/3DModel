@@ -32,12 +32,10 @@ GLFWWindowImpl::GLFWWindowImpl(const WindowData& windowData) {
         throw std::runtime_error("Не удалось загрузить GLAD");
     }
 
-    // Устанавливаем начальный viewport
     int fbWidth, fbHeight;
     glfwGetFramebufferSize(m_window, &fbWidth, &fbHeight);
     glViewport(0, 0, fbWidth, fbHeight);
 
-    // Callback на изменение размеров окна
     glfwSetFramebufferSizeCallback(m_window, [](GLFWwindow* window, int width, int height) {
         glViewport(0, 0, width, height);
         auto& eventCallback = *(WindowEventData*)glfwGetWindowUserPointer(window);
@@ -49,7 +47,6 @@ GLFWWindowImpl::GLFWWindowImpl(const WindowData& windowData) {
 
     setVSync(true);
 
-    // --- Коллбеки событий ---
     glfwSetWindowCloseCallback(m_window, [](GLFWwindow* window) {
         auto& eventCallback = *(WindowEventData*)glfwGetWindowUserPointer(window);
         Event::WindowCloseEvent event;

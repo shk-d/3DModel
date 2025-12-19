@@ -4,7 +4,6 @@
 #include <iostream>
 
 Shader::Shader(const char* vertexPath, const char* fragmentPath) {
-    // Загружаем исходники из файлов
     std::string vertexCode, fragmentCode;
     std::ifstream vShaderFile(vertexPath), fShaderFile(fragmentPath);
 
@@ -24,7 +23,6 @@ Shader::Shader(const char* vertexPath, const char* fragmentPath) {
     const char* vCode = vertexCode.c_str();
     const char* fCode = fragmentCode.c_str();
 
-    // --- Компиляция вершинного шейдера ---
     unsigned int vertex = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(vertex, 1, &vCode, nullptr);
     glCompileShader(vertex);
@@ -37,7 +35,6 @@ Shader::Shader(const char* vertexPath, const char* fragmentPath) {
         std::cerr << "[Ошибка] Вершинный шейдер: " << infoLog << std::endl;
     }
 
-    // --- Компиляция фрагментного шейдера ---
     unsigned int fragment = glCreateShader(GL_FRAGMENT_SHADER);
     glShaderSource(fragment, 1, &fCode, nullptr);
     glCompileShader(fragment);
@@ -52,7 +49,6 @@ Shader::Shader(const char* vertexPath, const char* fragmentPath) {
     if (success) std::cout << "[OK] Шейдер собран\n";
 
 
-    // --- Линковка программы ---
     ID = glCreateProgram();
     glAttachShader(ID, vertex);
     glAttachShader(ID, fragment);
@@ -66,7 +62,6 @@ Shader::Shader(const char* vertexPath, const char* fragmentPath) {
         ID = 0;
     }
 
-    // --- Очистка ---
     glDeleteShader(vertex);
     glDeleteShader(fragment);
 }
